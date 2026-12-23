@@ -36,6 +36,11 @@
   position: sticky;
   top: 0;
   z-index: 100;
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.navbar-scrolled {
+  box-shadow: 0 8px 24px rgba(7, 30, 39, 0.14);
 }
 
 .navbar .container-fluid {
@@ -753,4 +758,90 @@
   height: 2px;
   background-color: #0aa89e;
   border-radius: 2px;
+}
+
+/* =========================================
+   POLISH & MICRO-INTERACTIONS
+========================================= */
+
+.nav-link {
+  transition: color 0.2s ease;
+}
+
+.navbar-brand {
+  transition: transform 0.25s var(--ease, ease);
+}
+
+.navbar-brand:hover {
+  transform: scale(1.03);
+}
+
+.nav-icon {
+  transition: transform 0.2s ease;
+}
+
+.nav-icon:hover {
+  transform: translateY(-2px);
+}
+
+.search-box {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-box:focus-within {
+  border-color: #0ab3a6;
+  box-shadow: 0 0 0 3px rgba(10, 179, 166, 0.16);
+}
+
+.search-btn {
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.search-btn:hover {
+  background-color: #078f86;
+}
+
+/* Account dropdown — shown on hover, focus, or tap (.open) */
+.account-dropdown:hover .account-menu,
+.account-dropdown:focus-within .account-menu,
+.account-dropdown.open .account-menu {
+  display: block;
+  animation: accountMenuIn 0.18s ease;
+}
+
+@keyframes accountMenuIn {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Mobile menu open animation */
+@media (max-width: 991px) {
+  .navbar-collapse.active {
+    animation: mobileMenuIn 0.25s ease;
+  }
+}
+
+@keyframes mobileMenuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cart-count {
+  transition: transform 0.25s ease;
+}
+
+.cart-wrapper:hover .cart-count {
+  transform: scale(1.15);
 }

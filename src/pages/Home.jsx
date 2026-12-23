@@ -1,6 +1,21 @@
+import { useContext } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { ShopKartContext } from "../context/ShopKartContext";
+import Reveal from "../components/Reveal";
 import './Home.css'
 
 function Home() {
+  const { dispatch } = useContext(ShopKartContext);
+  const navigate = useNavigate();
+
+  const handleAddToCart = (product) => {
+    dispatch({ type: "ADD_ITEM", payload: product });
+  };
+
+  const handleBuyNow = (product) => {
+    dispatch({ type: "ADD_ITEM", payload: product });
+    navigate("/cart");
+  };
 
   const products = [
   
@@ -98,8 +113,8 @@ function Home() {
           <p> Everything you need, <br /> delivered to your door. </p>
 
           <div className="hero-buttons">
-            <button className="shop-btn">Shop Now →</button>
-            <button className="deal-btn">Explore Deals</button>
+            <Link to="/product" className="shop-btn">Shop Now →</Link>
+            <Link to="/product" className="deal-btn">Explore Deals</Link>
           </div>
           {/* Hero Benefits */}
           <div className="hero-benefits">
@@ -114,49 +129,51 @@ function Home() {
       </section>
       {/* Shop By Category */}
 <section className="category-section">
+  <Reveal>
   <div className="section-heading">
     <h2>Shop by Category</h2>
 
-    <a href="#">View All Categories →</a>
+    <Link to="/product" className="view-all-link">View All Categories →</Link>
   </div>
 
 
   <div className="category-list">
-    <div className="category-card electronics">
-      <img src="/images/category-electronics.png" alt="Electronics" />
+    <Link to="/product" className="category-card electronics">
+      <img src="/images/category-electronics.png" alt="Electronics" loading="lazy" />
       <h3>Electronics</h3>
       <p>1200+ Products</p>
-    </div>
+    </Link>
 
 
-    <div className="category-card fashion">
-      <img src="/images/category-fashion.png" alt="Fashion" />
+    <Link to="/product" className="category-card fashion">
+      <img src="/images/category-fashion.png" alt="Fashion" loading="lazy" />
       <h3>Fashion</h3>
       <p>1800+ Products</p>
-    </div>
-<div className="category-card home-kitchen">
-      <img src="/images/category-home.png" alt="Home & Kitchen" />
+    </Link>
+<Link to="/product" className="category-card home-kitchen">
+      <img src="/images/category-home.png" alt="Home & Kitchen" loading="lazy" />
       <h3>Home & Kitchen</h3>
       <p>950+ Products</p>
-    </div>
+    </Link>
 
-    <div className="category-card beauty">
-      <img src="/images/category-beauty.png" alt="Beauty & Personal Care" />
+    <Link to="/product" className="category-card beauty">
+      <img src="/images/category-beauty.png" alt="Beauty & Personal Care" loading="lazy" />
       <h3>Beauty & Personal Care</h3>
       <p>750+ Products</p>
-    </div>
+    </Link>
 
-    <div className="category-card sports">
-      <img src="/images/category-fitness.png" alt="Sports & Fitness" />
+    <Link to="/product" className="category-card sports">
+      <img src="/images/category-fitness.png" alt="Sports & Fitness" loading="lazy" />
       <h3>Sports & Fitness</h3>
       <p>600+ Products</p>
-    </div>
-    <div className="category-card books">
-      <img src="/images/category-books.png" alt="Books & Stationery" />
+    </Link>
+    <Link to="/product" className="category-card books">
+      <img src="/images/category-books.png" alt="Books & Stationery" loading="lazy" />
       <h3>Books & Stationery</h3>
       <p>500+ Products</p>
-    </div>
+    </Link>
   </div>
+  </Reveal>
 </section>
 {/* Trending Products */}
 <section className="products-section" id="trending">
@@ -178,22 +195,24 @@ function Home() {
       </p>
     </div>
 
-    <a href="/products" className="view-products"> View All Products <span>→</span> </a>
+    <Link to="/product" className="view-products"> View All Products <span>→</span> </Link>
   </div>
 
  <div className="product-grid">
-    {products.map((product) => (
-      <div className="product-card" key={product.id}>
-        
+    {products.map((product, index) => (
+      <Reveal key={product.id} delay={(index % 4) * 70}>
+      <div className="product-card">
+
         <div className="product-image">
           <img
             src={product.image}
             alt={product.name}
+            loading="lazy"
           />
         </div>
 
         <div className="product-details">
-          
+
           <div className="product-meta">
             <span className="product-category">
               {product.category}
@@ -207,13 +226,17 @@ function Home() {
           <h3>{product.name}</h3>
 
           <div className="product-price">
-            ₹{product.price}
+            ₹{product.price.toLocaleString("en-IN")}
           </div>
 
           <div className="product-actions">
-            <button className="buy-now-button"> Buy Now </button>
+            <button className="buy-now-button" onClick={() => handleBuyNow(product)}> Buy Now </button>
 
- <button className="cart-button">
+ <button
+              className="cart-button"
+              onClick={() => handleAddToCart(product)}
+              aria-label={`Add ${product.name} to cart`}
+            >
               <img
                 src="/icons/product-cart.png"
                 alt="Cart"
@@ -224,7 +247,7 @@ function Home() {
         </div>
 
       </div>
-
+      </Reveal>
     )
 )
 

@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import "./Navbar.css";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { ShopKartContext } from "../context/ShopKartContext";
@@ -6,12 +6,26 @@ import { ShopKartContext } from "../context/ShopKartContext";
 function Navbar() {
     const { cart, userName } = useContext(ShopKartContext);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-    const toggleMenu = () => {
-        setIsMenuOpen(!isMenuOpen);
-    };
-
+    const [isScrolled, setIsScrolled] = useState(false);
+    const [accountOpen, setAccountOpen] = useState(false);
+    const [searchQuery, setSearchQuery] = useState("");
     const navigate = useNavigate();
+
+    useEffect(() => {
+        const handleScroll = () => setIsScrolled(window.scrollY > 8);
+        handleScroll();
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
+
+    const closeMenu = () => setIsMenuOpen(false);
+
+    const toggleAccount = () => setAccountOpen((open) => !open);
+
+    const handleSearch = (e) => {
+        e.preventDefault();
+        navigate("/product");
+    };
 
     const cartCount = cart.reduce(
         (total, item) =>
@@ -29,24 +43,24 @@ function Navbar() {
                 </div>
             </div>
             {/* Main Navbar */}
-            <nav className="navbar">
+            <nav className={`navbar ${isScrolled ? "navbar-scrolled" : ""}`}>
                 <div className="container-fluid">
                     {/* Logo */}
                     <Link className="navbar-brand" to="/">
                         <img src="/images/logo.png" alt="ShopKart" className="shopkart-logo" />
                     </Link>
                     {/* Mobile Toggle */}
-                    <button className="navbar-toggler" type="button" onClick={toggleMenu}>
+                    <button className="navbar-toggler" type="button" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Toggle navigation" aria-expanded={isMenuOpen}>
                         <span className="navbar-toggler-icon">{isMenuOpen ? '✕' : '☰'}</span>
                     </button>
                     {/* Navigation */}
                     <div className={`navbar-collapse ${isMenuOpen ? 'active' : ''}`} id="shopKartNavbar">
                         <ul className="navbar-nav main-nav">
-                            <li className="nav-item"><NavLink className="nav-link" to="/"> Home </NavLink></li>
-                            <li className="nav-item"><NavLink className="nav-link" to="/product"> Products </NavLink></li>
-                            <li className="nav-item"><NavLink className="nav-link" to="/about"> About </NavLink></li>
-                            <li className="nav-item"><NavLink className="nav-link" to="/contact"> Contact </NavLink></li>
-                            <li className="nav-item"><NavLink className="nav-link" to="/cart"> Cart </NavLink></li>
+                            <li className="nav-item"><NavLink className="nav-link" to="/" onClick={closeMenu}> Home </NavLink></li>
+                            <li className="nav-item"><NavLink className="nav-link" to="/product" onClick={closeMenu}> Products </NavLink></li>
+                            <li className="nav-item"><NavLink className="nav-link" to="/about" onClick={closeMenu}> About </NavLink></li>
+                            <li className="nav-item"><NavLink className="nav-link" to="/contact" onClick={closeMenu}> Contact </NavLink></li>
+                            <li className="nav-item"><NavLink className="nav-link" to="/cart" onClick={closeMenu}> Cart </NavLink></li>
                             <li className="nav-item"><a
                                 className="nav-link"
                                 href="#trending"
@@ -71,10 +85,15 @@ function Navbar() {
                             </a></li>
                         </ul>
                         {/* Search */}
-                        <div className="search-box">
-                            <input type="text" placeholder="Search for products..." />
-                            <button className="search-btn">🔍</button>
-                        </div>
+                        <form className="search-box" onSubmit={handleSearch} role="search">
+                            <input
+                                type="text"
+                                placeholder="Search for products..."
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                            />
+                            <button className="search-btn" type="submit" aria-label="Search">🔍</button>
+                        </form>
                         {/* Icons */}
                         <div className="nav-actions">
                             <div className="cart-wrapper">
@@ -90,24 +109,18 @@ function Navbar() {
                                     Hello, {userName}
                                 </span>
                             ) : (
-                                <div className="dropdown account-dropdown">
-                                    <button className="account-btn" type="button" data-bs-toggle="dropdown"
-                                        aria-expanded="false" aria-label="My Account">
+                                <div className={`dropdown account-dropdown ${accountOpen ? "open" : ""}`}>
+                                    <button className="account-btn" type="button" onClick={toggleAccount}
+                                        aria-expanded={accountOpen} aria-label="My Account">
                                         <img src="/icons/profile-icon-2.png" alt="My Account" className="profile-icon" />
                                     </button>
 
                                     <ul className="dropdown-menu account-menu">
-                                        <li><a className="dropdown-item" href="/login">Login</a></li>
-                                        <li><a className="dropdown-item" href="/register">Register</a></li>
+                                        <li><Link className="dropdown-item" to="/login" onClick={() => { closeMenu(); setAccountOpen(false); }}> Login </Link> </li>
+                                        <li><Link className="dropdown-item" to="/register" onClick={() => { closeMenu(); setAccountOpen(false); }}> Register </Link></li>
                                     </ul>
                                 </div>
                             )}
-                            <div className="dropdown account-dropdown">
-                                <ul className="dropdown-menu account-menu">
-                                    <li> <Link className="dropdown-item" to="/login"> Login </Link> </li>
-                                    <li><Link className="dropdown-item" to="/register"> Register </Link></li>
-                                </ul>
-                            </div>
                         </div>
                     </div>
                 </div>

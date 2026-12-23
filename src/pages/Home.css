@@ -5,15 +5,39 @@
 
 .hero-section {
   margin: 20px;
-  min-height: 420px;
-  border-radius: 18px;
-  background-image: url("/images/hero-banner-3.png");
+  min-height: 460px;
+  border-radius: 20px;
+  background-color: #021827;
+  background-image:
+    linear-gradient(100deg, rgba(3, 20, 32, 0.78) 0%, rgba(3, 20, 32, 0.45) 50%, rgba(3, 20, 32, 0.08) 100%),
+    url("/images/hero-banner-3.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   display: flex;
   align-items: center;
   padding: 50px;
+  box-shadow: var(--shadow-md, 0 10px 30px rgba(7, 30, 39, 0.10));
+}
+
+/* Staggered entrance for hero content */
+.hero-content h1,
+.hero-content p,
+.hero-buttons,
+.hero-benefits {
+  animation: fadeUp 0.7s var(--ease, ease) both;
+}
+
+.hero-content p {
+  animation-delay: 0.12s;
+}
+
+.hero-buttons {
+  animation-delay: 0.22s;
+}
+
+.hero-benefits {
+  animation-delay: 0.34s;
 }
 
 
@@ -51,35 +75,51 @@
 }
 
 
+.shop-btn,
+.deal-btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  transition: transform 0.25s var(--ease, ease), box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
 .shop-btn {
   background-color: #0ab3a6;
   color: white;
   border: none;
-  padding: 12px 24px;
-  border-radius: 7px;
+  padding: 13px 26px;
+  border-radius: 10px;
   font-weight: 600;
+  font-size: 15px;
   cursor: pointer;
+  box-shadow: 0 8px 20px rgba(10, 179, 166, 0.35);
 }
 
 
 .shop-btn:hover {
   background-color: #078f86;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(10, 179, 166, 0.45);
 }
 
 
 .deal-btn {
-  background-color: transparent;
+  background-color: rgba(255, 255, 255, 0.08);
   color: white;
-  border: 1px solid #0ab3a6;
-  padding: 12px 24px;
-  border-radius: 7px;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  padding: 13px 26px;
+  border-radius: 10px;
   font-weight: 600;
+  font-size: 15px;
   cursor: pointer;
+  backdrop-filter: blur(4px);
 }
 
 
 .deal-btn:hover {
-  background-color: #0ab3a6;
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: #ffffff;
+  transform: translateY(-2px);
 }
 
 
@@ -244,7 +284,9 @@
 
 
     /* Keep the background image */
-    background-image: url("/images/hero-banner-3.png");
+    background-image:
+      linear-gradient(100deg, rgba(3, 20, 32, 0.72) 0%, rgba(3, 20, 32, 0.4) 55%, rgba(3, 20, 32, 0.1) 100%),
+      url("/images/hero-banner-3.png");
 
 
     /* Make the whole product composition visible */
@@ -517,7 +559,9 @@
 .category-card {
   flex: 1;
   height: 230px;
-  border-radius: 16px;
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
 
 
   display: flex;
@@ -533,6 +577,27 @@
 
 
   cursor: pointer;
+  color: inherit;
+  box-shadow: 0 4px 14px rgba(7, 30, 39, 0.06);
+  transition: transform 0.3s var(--ease, ease), box-shadow 0.3s ease;
+}
+
+.category-card::after {
+  content: "→";
+  position: absolute;
+  bottom: 14px;
+  right: 18px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0aa89e;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.25s ease, transform 0.25s var(--ease, ease);
+}
+
+.category-card:hover::after {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 
@@ -625,8 +690,8 @@
 
 
 .category-card:hover {
-  transform: translateY(-5px);
-  transition: 0.3s;
+  transform: translateY(-6px);
+  box-shadow: 0 16px 34px rgba(7, 30, 39, 0.14);
 }
 
 
@@ -854,6 +919,16 @@
   gap: 22px;
 }
 
+/* Reveal wrappers act as the grid items */
+.product-grid > .reveal {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-grid > .reveal .product-card {
+  flex: 1;
+}
+
 
 /* =========================================
    PRODUCT CARD
@@ -862,6 +937,7 @@
 .product-card {
   position: relative;
   overflow: hidden;
+  height: 100%;
 
   background: linear-gradient(
     145deg,
@@ -878,7 +954,7 @@
 
   box-shadow: 0 6px 20px rgba(7, 30, 39, 0.08);
 
-  transition: all 0.3s ease;
+  transition: transform 0.3s var(--ease, ease), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 
@@ -910,9 +986,9 @@
 .product-card:hover {
   transform: translateY(-6px);
 
-  box-shadow: 0 12px 30px rgba(7, 30, 39, 0.14);
+  box-shadow: 0 16px 36px rgba(7, 30, 39, 0.16);
 
-  border-color: #B8DCD9;
+  border-color: #0DB5AD;
 }
 
 
@@ -962,6 +1038,9 @@
 
 .product-details {
   padding: 12px 3px 3px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 
@@ -1037,7 +1116,8 @@
   color: #0B8F8A;
 
   font-size: 21px;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: -0.3px;
 }
 
 
@@ -1048,6 +1128,7 @@
 .product-actions {
   display: flex;
   gap: 8px;
+  margin-top: auto;
 }
 
 
@@ -1077,9 +1158,11 @@
 }
 
 .buy-now-button:hover {
-  background: #0DB5AD;
+  background: linear-gradient(135deg, #0DB5AD, #078f86);
 
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 18px rgba(13, 181, 173, 0.4);
 }
 
 

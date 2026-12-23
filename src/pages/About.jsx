@@ -50,7 +50,7 @@ function About() {
                     </p>
 
                     <div className="about-buttons">
-                        <Link to="/products" className="shop-btn">
+                        <Link to="/product" className="shop-btn">
                             Shop now
                             <span>→</span>
                         </Link>

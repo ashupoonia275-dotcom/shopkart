@@ -1954,3 +1954,114 @@
     font-size: 12px;
   }
 }
+/* =========================================
+   ENHANCEMENTS — filters toggle, wishlist,
+   reveal grid, card polish
+========================================= */
+
+.filters-toggle {
+  display: none;
+}
+
+/* Reveal wrappers act as the grid items */
+.products-grid > .reveal {
+  display: flex;
+  flex-direction: column;
+}
+
+.products-grid > .reveal .product-card {
+  flex: 1;
+}
+
+/* Mobile: filters collapse into a toggle */
+@media (max-width: 900px) {
+  .filters-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: calc(100% - 20px);
+    margin: 16px 10px 0;
+    padding: 11px 16px;
+    border: 1px solid #d7dee3;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #172b4d;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(7, 30, 39, 0.06);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .filters-toggle:hover {
+    border-color: #0ab3a6;
+    box-shadow: 0 5px 14px rgba(10, 179, 166, 0.15);
+  }
+
+  .products-content.filters-collapsed {
+    grid-template-columns: 1fr;
+  }
+
+  .products-content.filters-collapsed .filter-sidebar {
+    display: none;
+  }
+}
+
+/* Wishlist heart */
+.wishlist-button {
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.wishlist-button:hover {
+  transform: scale(1.18);
+}
+
+.wishlist-button.in-wishlist {
+  color: var(--danger, #ef233c);
+}
+
+/* Card polish */
+.product-card {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.product-card:hover {
+  border-color: #0ab3a6;
+  box-shadow: 0 12px 28px rgba(7, 30, 39, 0.13);
+}
+
+/* Uniform card titles */
+.product-info h3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Banner entrance + underline draw */
+.products-banner {
+  box-shadow: 0 10px 30px rgba(7, 30, 39, 0.10);
+  animation: fadeUp 0.7s var(--ease, ease) both;
+}
+
+.banner-content::after {
+  transform-origin: left center;
+  animation: bannerLine 0.8s var(--ease, ease) 0.35s both;
+}
+
+@keyframes bannerLine {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.no-products {
+  animation: fadeUp 0.5s ease both;
+}

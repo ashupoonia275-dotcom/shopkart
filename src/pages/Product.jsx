@@ -1,6 +1,7 @@
 import { useContext, useState } from "react";
 
 import { ShopKartContext } from "../context/ShopKartContext";
+import Reveal from "../components/Reveal";
 import "./Product.css";
 
 const products = [
@@ -156,6 +157,14 @@ function Product() {
   const [maxPrice, setMaxPrice] = useState(20000);
   const [selectedRating, setSelectedRating] = useState(0);
   const [availability, setAvailability] = useState("");
+  const [wishlistIds, setWishlistIds] = useState([]);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+
+  const toggleWishlist = (id) => {
+    setWishlistIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
 
   const handleCategoryChange = (category) => {
     if (selectedCategories.includes(category)) {
@@ -214,7 +223,16 @@ function Product() {
           </div>
         </section>
 
-        <section className="products-content">
+        <button
+          type="button"
+          className="filters-toggle"
+          onClick={() => setFiltersOpen((open) => !open)}
+          aria-expanded={filtersOpen}
+        >
+          {filtersOpen ? "Hide Filters ✕" : "☰ Filters"}
+        </button>
+
+        <section className={`products-content ${filtersOpen ? "filters-open" : "filters-collapsed"}`}>
           <aside className="filter-sidebar">
             <div className="filter-title">
               <h3>FILTERS</h3>
@@ -333,14 +351,22 @@ function Product() {
 
             <div className="products-grid">
               {filteredProducts.length > 0 ? (
-                filteredProducts.map((product) => (
-                  <div className="product-card" key={product.id}>
+                filteredProducts.map((product, index) => (
+                  <Reveal key={product.id} delay={(index % 4) * 60}>
+                  <div className="product-card">
                     <div className="product-image">
                       {product.discount && (
                         <span className="discount-badge">-{product.discount}</span>
                       )}
-                      <button className="wishlist-button">♡</button>
-                      <img src={product.image} alt={product.name} />
+                      <button
+                        type="button"
+                        className={`wishlist-button ${wishlistIds.includes(product.id) ? "in-wishlist" : ""}`}
+                        onClick={() => toggleWishlist(product.id)}
+                        aria-label="Add to wishlist"
+                      >
+                        {wishlistIds.includes(product.id) ? "♥" : "♡"}
+                      </button>
+                      <img src={product.image} alt={product.name} loading="lazy" />
                     </div>
                     <div className="product-info">
                       <small>{product.category}</small>
@@ -358,6 +384,7 @@ function Product() {
                       }}>🛒 Add to Cart</button>
                     </div>
                   </div>
+                  </Reveal>
                 ))
               ) : (
                 <div className="no-products">

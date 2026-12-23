@@ -25,7 +25,7 @@ const { dispatch, productDetails } = useContext(ShopKartContext);
 
         <p> The product you are looking for does not exist. </p>
 
-        <Link to="/products">
+        <Link to="/product">
           Back to Products
         </Link>
 
